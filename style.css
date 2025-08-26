@@ -139,13 +139,12 @@ p {
 }
 
 #futureVision .cards {
-  display: flex;
   gap: 1.5rem;
   margin: 1.5rem 0;
 }
 
 .future-vision-card {
-  max-width: none;
+  max-width: 30%;
   padding: 2rem;
   margin: 0;
 }
@@ -331,6 +330,8 @@ h4.news-card-heading {
 
 .donate-options {
   display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 0;
   justify-content: space-around;
 }
 
@@ -341,6 +342,7 @@ h4.news-card-heading {
   font-size: var(--section-heading);
   font-weight: bold;
   padding: 3rem;
+  min-width: 0;
 }
 
 .donate-options p:hover {
@@ -384,19 +386,11 @@ h4.news-card-heading {
 }
 
 .subscription-form {
-  display: flex;
+  width: 80%;
   margin: 1.5rem auto;
+  display: flex;
   height: 3rem;
-  width: 50%;
   text-align: center;
-}
-
-.subscription-form button {
-  border-radius: unset;
-  text-align: center;
-  border-top-right-radius: 16px;
-  border-bottom-right-radius: 16px;
-  width: fit-content;
 }
 
 .subscription-form input {
@@ -406,7 +400,17 @@ h4.news-card-heading {
   height: 100%;
   padding-left: 1rem;
   background: white;
-  min-width: 50%;
+  min-width: 60%;
+  margin-left: auto;
+}
+
+.subscription-form button {
+  border-radius: unset;
+  text-align: center;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  width: fit-content;
+  margin-right: auto;
 }
 
 #ending {
@@ -434,8 +438,7 @@ h4.news-card-heading {
 
 @media (max-width: 600px) {
 }
-@media (max-width: 768px) {
-}
+
 @media (max-width: 1024px) {
   .hero {
     flex-direction: column;
@@ -497,5 +500,41 @@ h4.news-card-heading {
 
   .subscription-form input {
     width: 60%;
+  }
+}
+
+@media (max-width: 768px) {
+  #futureVision .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .future-vision-card {
+    max-width: unset;
+    width: 50%;
+  }
+
+  .news-card {
+    flex-direction: column;
+  }
+
+  .news-card-body {
+    margin-top: 1rem;
+    max-width: unset;
+    width: 90%;
+    margin: auto;
+  }
+
+  .card-footer {
+    top: 0;
+  }
+
+  .news-card-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .news-card:nth-child(even) .news-card-image {
+    order: unset;
   }
 }
